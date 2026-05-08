@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz ecológico</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    text-align: center;
+}
+
+.quiz-container {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    width: 60%;
+    margin: auto;
+    margin-top: 30px;
+}
+
+img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.option {
+    background: #e0f7fa;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #80deea;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #00796b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.progress {
+    height: 20px;
+    background: #ddd;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #00796b;
+    width: 0%;
+}
+
+.correct { color: green; }
+.incorrect { color: red; }
+
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>🌊 ¿Qué tanto sabes sobre los ríos?</h1>
+    <p>Responde el quiz y aprende sobre la importancia de los ríos y su cuidado.</p>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <img id="image">
+    <div id="question"></div>
+    <div id="options"></div>
+
+    <button onclick="nextQuestion()">Siguiente</button>
+
+    <div id="result"></div>
+    <div id="review"></div>
+    <nav class="top-nav">
+    <a href="index.html" class="btn-menu"> Volver al Menú Principal</a>
+</nav>
+</div>
+
+<script>
+const questions = [
+{
+    question: "¿Por qué son importantes los ríos?",
+    image: "https://www.mexicodesconocido.com.mx/wp-content/uploads/2025/05/Rio-Grijalva.jpg",
+    options: ["Solo turismo","Proveen agua y vida","No sirven","Solo transporte"],
+    answer: 1
+},
+{
+    question: "¿Cuál es un río importante de México?",
+    image: "https://cdn0.ecologiaverde.com/es/posts/5/7/9/rio_bravo_6975_orig.jpg",
+    options: ["Amazonas","Bravo","Nilo","Sena"],
+    answer: 1
+},
+{
+    question: "¿Qué río es importante en Chiapas?",
+    image: "https://escapadas.mexicodesconocido.com.mx/wp-content/uploads/2023/04/Cascada-el-salto-1600x1200-px.jpg",
+    options: ["Grijalva","Danubio","Támesis","Yangtsé"],
+    answer: 0
+},
+{
+    question: "¿Qué contamina los ríos?",
+    image: "https://virtual.cuc.edu.co/hs-fs/hubfs/fuentes-de-contaminacion-del-agua.jpg?width=800&height=500&name=fuentes-de-contaminacion-del-agua.jpg",
+    options: ["Reciclaje","Basura y químicos","Cuidarlos","Plantar árboles"],
+    answer: 1
+},
+{
+    question: "¿Cómo cuidar los ríos?",
+    image: "https://wortev.com/wp-content/uploads/2023/04/ideas-para-cuidar-el-agua-WORTEV.jpg",
+    options: ["Tirar basura","Contaminar","Reciclar","Desperdiciar agua"],
+    answer: 2
+}
+];
+
+let current = 0;
+let score = 0;
+let userAnswers = [];
+
+function loadQuestion() {
+    let q = questions[current];
+
+    document.getElementById("question").innerHTML = "<h3>" + q.question + "</h3>";
+    document.getElementById("image").src = q.image;
+
+    let optionsHTML = "";
+    q.options.forEach((opt, i) => {
+        optionsHTML += `<div class="option" onclick="checkAnswer(${i})">${opt}</div>`;
+    });
+
+    document.getElementById("options").innerHTML = optionsHTML;
+
+    let progress = (current / questions.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+}
+
+function checkAnswer(i) {
+    userAnswers.push(i);
+
+    if (i === questions[current].answer) {
+        score++;
+    }
+    nextQuestion();
+}
+
+function nextQuestion() {
+    current++;
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("question").innerHTML = "";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("image").style.display = "none";
+
+    document.getElementById("result").innerHTML = 
+        `<h2>Tu puntuación: ${score} / ${questions.length}</h2>`;
+
+    showReview();
+}
+
+function showReview() {
+    let reviewHTML = "<h3>Resultados:</h3>";
+
+    questions.forEach((q, i) => {
+        let correct = q.answer;
+        let user = userAnswers[i];
+
+        if (user === correct) {
+            reviewHTML += `<p class="correct">✔ ${q.question} - Correcto</p>`;
+        } else {
+            reviewHTML += `<p class="incorrect">✖ ${q.question} - Incorrecto (Respuesta correcta: ${q.options[correct]})</p>`;
+        }
+    });
+
+    reviewHTML += `<button onclick="restartQuiz()">Reiniciar Quiz</button>`;
+
+    document.getElementById("review").innerHTML = reviewHTML;
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+    userAnswers = [];
+
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("review").innerHTML = "";
+    document.getElementById("image").style.display = "block";
+
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+<script src="./js/tema.js"></script>
+<script>
+  // Agregar botón de cambio de tema al quiz
+  const btn = document.createElement('button');
+  btn.id = 'btn-cambiar-tema';
+  btn.textContent = '🌙';
+  btn.style.cssText = 'position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:#00b4d8;border:2px solid #0066cc;font-size:24px;cursor:pointer;z-index:999;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(0, 102, 204, 0.4);';
+  btn.addEventListener('mouseover', ()=> btn.style.transform = 'scale(1.1) rotate(10deg)');
+  btn.addEventListener('mouseout', ()=> btn.style.transform = 'scale(1)');
+  document.body.appendChild(btn);
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Ambiental - Proyecto</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+
+<div class="main-wrapper">
+    <!-- CALCULADORA (Izquierda) -->
+    <div class="calculator-container">
+        <h2>Calculadora de Huella de Carbono 🌍</h2>
+        <p>Descubre tu impacto ambiental estimado por mes.</p>
+        
+        <div class="form-group">
+            <label>¿Cuántos km recorres en coche al mes?</label>
+            <input type="number" id="transporte" placeholder="Ej: 500">
+        </div>
+
+        <div class="form-group">
+            <label>¿Cuántas veces comes carne a la semana?</label>
+            <select id="carne">
+                <option value="0">Nunca</option>
+                <option value="1">1 a 3 veces</option>
+                <option value="2">4 a 6 veces</option>
+                <option value="3">Todos los días</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Costo de tu recibo de luz mensual ($)</label>
+            <input type="number" id="luz" placeholder="Ej: 300">
+        </div>
+
+        <button onclick="calcularHuella()">Calcular Impacto</button>
+
+        <div id="resultado" class="result-box" style="display:none;">
+            <h3>Tu huella: <span id="puntos">0</span> kg de CO2/mes</h3>
+            <p id="mensaje"></p>
+        </div>
+    </div>
+
+    <!-- PANEL INFORMATIVO (Derecha) -->
+    <div class="info-container">
+        <h3>¿Qué significan estos datos? 💡</h3>
+        <p><strong>Gases de Efecto Invernadero:</strong> El CO2 es el principal gas responsable del calentamiento global al atrapar el calor en la atmósfera.</p>
+        <p><strong>Unidad de medida:</strong> El resultado indica cuántos kilogramos de gas invisible generas cada mes.</p>
+        
+        <hr>
+        
+        <h4>¿Cómo funciona la calculadora?</h4>
+        <ul>
+            <li><strong>Transporte:</strong> Mide las emisiones por quema de combustible fósil.</li>
+            <li><strong>Alimentación:</strong> Considera el alto impacto de la industria ganadera en el medio ambiente.</li>
+            <li><strong>Luz:</strong> Calcula el CO2 generado por las plantas eléctricas para darte energía.</li>
+        </ul>
+        <p class="nota">Reducir estos números ayuda a proteger ecosistemas vulnerables.</p>
+    </div>
+    
+</div>
+<nav class="top-nav">
+    <a href="index.html" class="btn-menu"> Volver al Menú Principal</a>
+</nav>
+
+<script src="js/tema.js"></script>
+</body>
+</html>

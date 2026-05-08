@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respuestas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/style.css">
+    </head>
+<body>
+       <header>
+        <ul class="nav justify-content-center">
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="./index.html">Menú</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="./informacion.html">Mas</a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="./contacto.html">Contacto</a>
+            </li>
+                        <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="./quiz.html">Quiz</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="juego.html">Juega y aprende</a>
+            </li>
+        </ul>
+
+    </header>
+<main>
+    <div class="container my-5">
+        <!-- TÍTULO Y DESCRIPCIÓN -->
+        <div class="text-center mb-5">
+            <h2 style="color: var(--color-primario);">Comentarios y Experiencias de la Comunidad</h2>
+            <p class="lead text-muted">Estas son las vivencias compartidas por usuarios como tú sobre nuestros ríos</p>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <label for="filterRiver" class="form-label">Filtrar por Río:</label>
+                <select class="form-select" id="filterRiver">
+                    <option value="">Todos los ríos</option>
+                    <option value="Río Jataté">Río Jataté</option>
+                    <option value="Río Sabinal">Río Sabinal</option>
+                    <option value="Río Amarillo">Río Amarillo</option>
+                    <option value="Sin especificar">Sin especificar</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label for="sortOrder" class="form-label">Ordenar por:</label>
+                <select class="form-select" id="sortOrder">
+                    <option value="recent">Más recientes primero</option>
+                    <option value="oldest">Más antiguos primero</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">&nbsp;</label>
+                <button class="btn btn-secondary w-100" id="btnRefresh">Actualizar</button>
+            </div>
+        </div>
+
+        <!-- ESTADÍSTICAS -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center border-primary">
+                    <div class="card-body">
+                        <h6 class="text-muted">Total de Comentarios</h6>
+                        <h3 id="totalComments" style="color: var(--color-primario);">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center border-success">
+                    <div class="card-body">
+                        <h6 class="text-muted">Usuarios Únicos</h6>
+                        <h3 id="totalUsers" style="color: var(--color-secundario);">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center border-info">
+                    <div class="card-body">
+                        <h6 class="text-muted">Ríos Mencionados</h6>
+                        <h3 id="totalRivers" style="color: var(--color-agua);">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center border-warning">
+                    <div class="card-body">
+                        <h6 class="text-muted">Última Actualización</h6>
+                        <p id="lastUpdate" style="color: var(--color-tierra);" class="small mb-0">hace poco</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTA DE COMENTARIOS -->
+        <div id="commentsList">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+                <p class="mt-3 text-muted">Cargando comentarios...</p>
+            </div>
+        </div>
+
+        <!-- MENSAJE CUANDO NO HAY RESULTADOS -->
+        <div id="noComments" style="display: none;" class="alert alert-info text-center">
+            <h5>📝 No hay comentarios que mostrar</h5>
+            <p>Sé el primero en compartir tu experiencia en la página de inicio</p>
+            <a href="./index.html" class="btn btn-primary">Ir a comentar</a>
+        </div>
+    </div>
+</main>    
+<footer>
+    <p>&copy; 2026 Proyectos Ambientales - Conservación de Ríos </p>
+</footer>
+<button id="btn-cambiar-tema">🌙</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="./js/tema.js"></script>
+
+<script>
+// ===== VARIABLES GLOBALES =====
+let allComments = [];
+let filteredComments = [];
+
+// ===== CARGAR COMENTARIOS =====
+function loadComments() {
+    const commentsList = document.getElementById('commentsList');
+    
+    fetch('./php/get_comments.php')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                allComments = data.data || [];
+                applyFiltersAndSort();
+                updateStatistics();
+            } else {
+                commentsList.innerHTML = '<div class="alert alert-danger">Error al cargar comentarios</div>';
+            }
+        })
+        .catch(error => {
+            commentsList.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+        });
+}
+
+// ===== APLICAR FILTROS Y ORDENAMIENTO =====
+function applyFiltersAndSort() {
+    const filterRiver = document.getElementById('filterRiver').value;
+    const sortOrder = document.getElementById('sortOrder').value;
+    
+    // Filtrar
+    filteredComments = allComments.filter(comment => {
+        if (!filterRiver) return true;
+        return comment.river_name === filterRiver;
+    });
+    
+    // Ordenar
+    filteredComments.sort((a, b) => {
+        const dateA = new Date(a.created_at);
+        const dateB = new Date(b.created_at);
+        
+        return sortOrder === 'recent' ? dateB - dateA : dateA - dateB;
+    });
+    
+    displayComments(filteredComments);
+}
+
+// ===== MOSTRAR COMENTARIOS =====
+function displayComments(comments) {
+    const commentsList = document.getElementById('commentsList');
+    const noComments = document.getElementById('noComments');
+    
+    if (comments.length === 0) {
+        commentsList.style.display = 'none';
+        noComments.style.display = 'block';
+        return;
+    }
+    
+    commentsList.style.display = 'block';
+    noComments.style.display = 'none';
+    
+    let html = '';
+    
+    comments.forEach((comment, index) => {
+        const fecha = new Date(comment.created_at);
+        const opciones = { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        };
+        const fechaFormato = fecha.toLocaleDateString('es-MX', opciones);
+        
+        // Determinar icono según río
+        let riverIcon = '🌊';
+        if (comment.river_name.includes('Jataté')) riverIcon = '💧';
+        if (comment.river_name.includes('Sabinal')) riverIcon = '🌿';
+        if (comment.river_name.includes('Amarillo')) riverIcon = '⚠️';
+        
+        html += `
+            <div class="card mb-3 border-left" style="border-left: 4px solid var(--color-agua);">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h6 class="card-title mb-1">
+                                👤 <strong>${comment.user_name || 'Anónimo'}</strong>
+                            </h6>
+                            <small class="text-muted">
+                                ${riverIcon} <strong>${comment.river_name}</strong>
+                            </small>
+                        </div>
+                        <span class="badge bg-info">
+                            📅 ${fechaFormato}
+                        </span>
+                    </div>
+                    
+                    <p class="card-text mt-3">"${comment.message}"</p>
+                    
+                    <div class="d-flex gap-2 flex-wrap mt-3">
+                        <small class="text-muted">
+                            ✉️ ${comment.email}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    commentsList.innerHTML = html;
+}
+
+// ===== ACTUALIZAR ESTADÍSTICAS =====
+function updateStatistics() {
+    const totalComments = allComments.length;
+    const uniqueEmails = new Set(allComments.map(c => c.email));
+    const uniqueRivers = new Set(allComments.map(c => c.river_name).filter(r => r !== 'Sin especificar'));
+    
+    document.getElementById('totalComments').textContent = totalComments;
+    document.getElementById('totalUsers').textContent = uniqueEmails.size;
+    document.getElementById('totalRivers').textContent = uniqueRivers.size;
+    
+    // Calcular tiempo desde último comentario
+    if (allComments.length > 0) {
+        const lastDate = new Date(allComments[0].created_at);
+        const now = new Date();
+        const diffMs = now - lastDate;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        
+        let timeText = 'hace poco';
+        if (diffMins < 1) timeText = 'hace segundos';
+        else if (diffMins < 60) timeText = `hace ${diffMins} min`;
+        else if (diffHours < 24) timeText = `hace ${diffHours} h`;
+        else if (diffDays < 7) timeText = `hace ${diffDays} días`;
+        else timeText = 'hace más de una semana';
+        
+        document.getElementById('lastUpdate').textContent = timeText;
+    }
+}
+
+// ===== EVENT LISTENERS =====
+document.getElementById('filterRiver').addEventListener('change', applyFiltersAndSort);
+document.getElementById('sortOrder').addEventListener('change', applyFiltersAndSort);
+document.getElementById('btnRefresh').addEventListener('click', loadComments);
+
+// ===== CARGAR AL ABRIR LA PÁGINA =====
+document.addEventListener('DOMContentLoaded', function() {
+    loadComments();
+    
+    // Recargar comentarios cada 60 segundos
+    setInterval(loadComments, 60000);
+});
+</script>
+
+<style>
+.border-left {
+    border-left: 4px solid var(--color-agua) !important;
+    transition: all 0.3s ease;
+}
+
+.border-left:hover {
+    padding-left: 10px;
+    box-shadow: 0 4px 12px rgba(0, 180, 216, 0.2);
+}
+
+.card-title {
+    color: var(--color-primario);
+    margin-bottom: 0.5rem;
+}
+
+.card-text {
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--color-texto);
+    border-left: 3px solid var(--color-agua);
+    padding-left: 1rem;
+}
+</style>
+</body>
+</html>

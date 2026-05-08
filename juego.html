@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardianes del Agua</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #003b5c;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        /* Pantalla de Inicio */
+        #start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 59, 92, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card-inicio {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 600px;
+        }
+
+        h1 { color: #003b5c; margin-top: 0; }
+
+        .instrucciones {
+            text-align: left;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        /* BOTONES */
+        .btn-principal {
+            background: #f4d03f;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #003b5c;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 5px;
+        }
+
+        .btn-secundario {
+            background: #e0e0e0;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            color: #555;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-principal:hover { background: #d4ac0d; transform: scale(1.05); }
+        .btn-secundario:hover { background: #bdbdbd; }
+
+        /* TARJETAS */
+        .cards-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: #f9f9f9;
+            color: #333;
+            border-radius: 12px;
+            padding: 15px;
+            width: 160px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: #003b5c;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .card:hover {
+            transform: scale(1.08);
+            background: #e8f6ff;
+        }
+
+        /* UI */
+        .ui-top {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+
+        .btn-menu-mini {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        canvas { display: block; background: linear-gradient(#5da9e9, #003b5c); }
+
+        .score-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="start-screen">
+    <div class="card-inicio">
+        <h1>🌊 Guardianes del Agua</h1>
+        <p><b>cuidemos el agua - UNACH</b></p>
+
+        <div class="instrucciones">
+            <p><b>Misión:</b>Atrapa la basura con el barco antes de que contamine el fondo del mar.</p>
+            <ul>
+                <li>Usa el mouse para mover el barco.</li>
+                <li>Cada basura que toques son puntos..</li>
+                <li>Si una sola basura toca el fondo... <b>¡Pierdes!</b>
+            </ul>
+        </div>
+
+        <!-- TARJETAS NUEVAS -->
+        <div class="cards-info">
+            <div class="card">
+                <h3>🎯  Motivo del juego</h3>
+                <p>Este juego busca crear conciencia sobre la contaminación del agua y cómo pequeñas acciones pueden ayudar a salvar nuestros océanos.</p>
+            </div>
+
+            <div class="card">
+                <h3>💧¿Por qué cuidar el agua?</h3>
+                <p>El agua es esencial para la vida. Sin ella, los seres humanos, animales y plantas no pueden sobrevivir. Solo una pequeña parte del agua del planeta es potable.</p>
+            </div>
+
+            <div class="card">
+                <h3>🧹 Importancia de recoger basura</h3>
+                <p>La basura en ríos y mares afecta a los animales y contamina el ecosistema. Recogerla ayuda a mantener un ambiente limpio y saludable.</p>
+            </div>
+        </div>
+
+        <br>
+        <button class="btn-principal" onclick="startGame()">¡JUGAR!</button>
+        <a href="index.html" class="btn-secundario">MENÚ</a>
+    </div>
+</div>
+
+<div class="score-panel">Puntos: <span id="score">0</span></div>
+
+<div class="ui-top">
+    <a href="index.html" class="btn-menu-mini">🏠 Menú</a>
+</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const scoreElement = document.getElementById("score");
+const startScreen = document.getElementById("start-screen");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let score = 0;
+let gameActive = false;
+let items = [];
+
+const types = [
+    { char: "🍾", points: 10 },
+    { char: "🛍️", points: 15 },
+    { char: "🥫", points: 20 }
+];
+
+const player = {
+    w: 100,
+    x: canvas.width / 2 - 50,
+    y: canvas.height - 100
+};
+
+function startGame() {
+    startScreen.style.display = "none";
+    gameActive = true;
+    score = 0;
+    items = [];
+    update();
+    spawnItems();
+}
+
+function spawnItems() {
+    if (!gameActive) return;
+
+    const type = types[Math.floor(Math.random() * types.length)];
+
+    items.push({
+        x: Math.random() * (canvas.width - 40),
+        y: -50,
+        size: 45,
+        speed: 3 + Math.random() * 3,
+        ...type
+    });
+
+    setTimeout(spawnItems, 1000);
+}
+
+function update() {
+    if (!gameActive) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.font = "70px Arial";
+    ctx.fillText("🚢", player.x, player.y + 50);
+
+    for (let i = items.length - 1; i >= 0; i--) {
+        const item = items[i];
+        item.y += item.speed;
+
+        ctx.font = '${item.size}px Arial';
+        ctx.fillText(item.char, item.x, item.y);
+
+        if (item.y > player.y && item.x > player.x && item.x < player.x + player.w) {
+            score += item.points;
+            scoreElement.innerText = score;
+            items.splice(i, 1);
+        }
+
+        if (item.y > canvas.height) {
+            gameActive = false;
+            alert(
+"😢 Perdiste\n\n" +"Puntos: " + score + "\n\n" +
+
+" Reflexión:\n" +
+"No contaminar el agua es vital para garantizar la vida, ya que el agua es un recurso finito y esencial para los seres humanos, plantas y animales.\n\n" +
+
+"¿Cómo evitarla?\n" +
+"- No tirar basura en calles ni ríos\n" +
+"- Reducir el uso de plásticos\n" +
+"- Reciclar y reutilizar\n" +
+"- Cuidar el agua en casa\n\n" +
+
+"¡Cada pequeña acción cuenta para salvar el planeta!");
+            location.reload();
+        }
+    }
+
+    requestAnimationFrame(update);
+}
+
+window.addEventListener("mousemove", (e) => {
+    player.x = e.clientX - player.w / 2;
+});
+
+window.onresize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    player.y = canvas.height - 100;
+};
+</script>
+
+</body>
+</html>

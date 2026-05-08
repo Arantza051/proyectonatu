@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mas información</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/style.css">
+    </head>
+<body>
+       <header>
+        <ul class="nav justify-content-center">
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="./index.html">Menú</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="./informacion.html">Mas</a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="./contacto.html">Contacto</a>
+            </li>
+                        <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="./quiz.html">Quiz</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="juego.html">Juega y aprende</a>
+            </li>
+        </ul>
+
+    </header>
+<main>
+<style>
+        :root {
+            --primary: #2a5298;
+            --bg: #f4f7f6;
+            --text: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e1e9f4;
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+        <h1>Agentes Contaminantes del Agua</h1>
+    <div class="container">
+        <article class="card">
+            <span class="tag">QUÍMICOS</span>
+            <h2>Metales Pesados y Compuestos</h2>
+            <p>Incluye mercurio, plomo, cadmio y arsénico provenientes de la minería y procesos industriales. Estos agentes son persistentes y se bioacumulan en la cadena alimenticia, causando daños neurológicos severos.</p>
+        </article>
+
+        <article class="card">
+            <span class="tag">INDUSTRIALES</span>
+            <h2>Desechos Sintéticos</h2>
+            <p>Abarca microplásticos, hidrocarburos y colorantes textiles. Las descargas de fábricas sin tratamiento previo alteran el pH del agua y bloquean la luz solar, afectando la fotosíntesis de organismos acuáticos.</p>
+        </article>
+
+        <article class="card">
+            <span class="tag">AGRÍCOLAS</span>
+            <h2>Nitratos y Fosfatos</h2>
+            <p>Provenientes de fertilizantes y pesticidas. Son los principales causantes de la <strong>eutrofización</strong>, un proceso que agota el oxígeno en lagos y ríos, provocando la muerte masiva de peces.</p>
+        </article>
+
+        <article class="card">
+            <span class="tag">BIOLÓGICOS</span>
+            <h2>Patógenos y Bacterias</h2>
+            <p>Microorganismos como virus, bacterias (E. coli) y protozoos que llegan al agua a través de aguas residuales domésticas y desechos fecales. Son la principal causa de enfermedades de transmisión hídrica como el cólera.</p>
+        </article>
+    </div>
+</body>
+<h2 class="section-title"> Consecuencias Socioeconómicas</h2>
+    <div class="container">
+        <article class="card impacto">
+            <span class="tag tag-impacto">Salud Pública</span>
+            <p>La meta 6.1 de los Objetivos de Desarrollo Sostenible consiste en proporcionar acceso universal y equitativo a agua potable salubre y asequible. </p>
+            <ul>
+                <li><strong>Enfermedades hídricas:</strong> Aumento de casos de cólera, fiebre tifoidea y hepatitis A.</li>
+                <li><strong>Toxicidad crónica:</strong> Problemas renales y neurológicos por ingesta de metales pesados.</li>
+                <li><strong>Mortalidad infantil:</strong> La diarrea por agua insalubre sigue siendo una de las principales causas de muerte en menores de 5 años.</li>
+            </ul>
+        </article>
+
+        <article class="card impacto">
+            <span class="tag tag-impacto">Economía y Productividad</span>
+            <h2>Costos Financieros Directos</h2>
+            <p>El agua contaminada genera una carga económica masiva para los Estados y el sector privado:</p>
+            <ul>
+                <li><strong>Tratamiento de aguas:</strong> Inversión millonaria necesaria para desalinizar o purificar fuentes degradadas.</li>
+                <li><strong>Pérdida de productividad:</strong> Días laborales perdidos por enfermedades y reducción de la esperanza de vida.</li>
+                <li><strong>Impacto en sectores clave:</strong> Colapso de la pesca comercial y restricciones severas en la exportación agrícola por riego con agua contaminada.</li>
+            </ul>
+        </article>
+    </div>
+
+
+</main>    
+<footer>
+    <p>&copy; 2026 Proyectos Ambientales - Conservación de Ríos</p>
+</footer>
+<button id="btn-cambiar-tema">🌙</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="./js/tema.js"></script>
+</body>
+</html>
